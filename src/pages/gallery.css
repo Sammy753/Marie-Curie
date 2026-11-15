@@ -1,0 +1,269 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rochester&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+hr{
+    width: 100%;
+}
+
+.Navback{
+    background-color: rgba(0, 0, 0, 0.5);
+    /* position: relative; */
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0%;
+    z-index: 1000001;
+}
+
+.header{
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(11, 19, 43);
+    padding: 4rem;
+    padding-top: 5rem;
+    color: white;
+    animation: none;
+}
+.header1 h1{
+    font-size: 128px;
+    font-family: 'Rochester', sans-serif;
+    font-weight: 500;
+    
+    animation: animate 0.7s linear 0s 1 ;
+    /* animation: none; */
+    /* padding-left: 1rem; */
+}
+.header1 p{
+    font-size: 32px;
+    font-weight: 200;
+    animation: animate 0.7s linear 0.3s 1 ;
+    /* animation: none; */
+    opacity: 1;
+}
+.header2 img{
+    width: 426px;
+    animation: animateimg 0.7s linear 0s 1 ;
+    /* animation: none; */
+    /* height: 587px; */
+}
+
+@keyframes animateimg {
+    
+    from{
+        opacity: 0;
+    }
+
+    to{
+        opacity: 1;
+    }
+}
+
+@keyframes animate {
+    
+    from{
+        opacity: 0;
+        transform: translate(0, 100px);
+        filter: blur(33px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translate(0);
+        filter: blur(0);
+    }
+}
+.GalleryContent{
+    /* width: 100%; */
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+}
+
+.gridUsingFlex{
+    width: 100%;
+    padding: 1rem 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 10px;
+}
+
+.galleryContainer1{
+    /* width: 100%; */
+    display: flex;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.galleryContainer1 img{
+    width: 100%;
+    height: 100%;
+    border-radius: 8px; 
+}
+
+.galleryContainer1Child1{
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.galleryContainer1Childchild{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.galleryContainer1Childchild1, .galleryContainer1Childchild2{
+    width: 65%;
+    height: 358px;
+}
+
+.img1, .img2{
+    width: 35%;
+    height: 358px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: start;
+    justify-content: start;
+}
+.imgChild{
+    width: 100%;
+    height: 48.5%;
+}
+.imgChildd{
+    display: flex;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.imgChildd div{
+    width: 48%;
+    height: 100%;
+}
+/* .imgChild img{
+    height: 165px;
+} */
+
+
+.galleryContainer1Child2{
+    width: 30%;
+    height: 726px;
+    overflow: hidden;    /* Hide overflow when image zooms */
+    border-radius: 8px;  /* Optional: rounded corners */
+    position: relative;
+}
+
+
+.galleryContainer2{
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    gap: 10px;
+}
+.galleryContainer2 div{
+    width: 50%;
+    height: 470px;
+}
+.galleryContainer3{
+    width: 100%;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    gap: 10px;
+}
+.galleryContainer3 div{
+    width: 33.3%;
+    height: 434px;
+}
+.galleryContainer4{
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    gap: 10px;
+    width: 100%;
+}
+.galleryCont1{
+    width: 40%;
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    flex-direction: column;
+    gap: 10px;
+}
+.galleryCont1 div{
+    height: 763px;
+}
+
+.galleryCont2{
+    width: 60%;
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    flex-direction: column;
+    gap: 10px;
+}
+.galleryConta2{
+    width: 100%;
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    gap: 10px;
+}
+.galleryConta1{
+    height: 462px;
+}
+.galleryConta2 div{
+    height: 442px;
+}
+.galleryConta3{
+    height: 610px;
+}
+
+.galleryContainer5{
+    width: 100%;
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    gap: 10px;
+}
+.galleryContainer5 div{
+    width: 50%;
+    height: 483px;
+}
+
+.IMAGE {       /* Fixed container height */
+  overflow: hidden;    /* Hide overflow when image zooms */
+  border-radius: 8px;  /* Optional: rounded corners */
+  position: relative;
+}
+
+.IMAGE img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* Makes sure image covers the container */
+  transition: transform 0.5s ease;  /* Smooth zoom */
+}
+
+.IMAGE:hover img {
+  transform: scale(1.1);  /* Zoom factor */
+}

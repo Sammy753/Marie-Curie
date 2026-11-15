@@ -1,0 +1,118 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rochester&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+.Navback{
+    background-color: rgba(0, 0, 0, 0.5);
+    /* position: relative; */
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0%;
+}
+.allContent{
+    margin: 4rem 2rem;
+    font-size: 16px;
+    margin-bottom: 0px;
+}
+.overallHeading{
+    font-family: 'rochester', sans-serif;
+    font-size: 48px;
+    font-weight: 500;
+    padding-left: 5px;
+}
+ul{
+    padding: 10px 2rem;
+}
+span{
+    font-size: 18px;
+    font-weight: 600;
+    padding-right: 10px;
+}
+.bioContainer{
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    /* gap: 2rem; */
+    padding: 20px 4rem;
+}
+.container1{
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 0.8rem;
+    line-height: 1.5rem;
+}
+.container2{
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 1rem;
+    line-height: 1.5rem;
+}
+
+.EarlyLife{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 20px 4rem;
+    line-height: 2rem;
+    text-align: justify;
+
+}
+.EarlyLife img{
+    width: 576px;
+    height: 652px;
+}
+.EarlyLife1{
+    display: flex;
+    /* flex-direction: column; */
+    align-items: center;
+    gap: 2.1rem;
+}
+.LifeInParis{
+    padding: 4rem;
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    line-height: 2rem;
+    text-align: justify;
+}
+.lifeInParischild1{
+    display: flex;
+    align-items: flex-start;
+    justify-content: start;
+    gap: 2rem;
+}
+.lifeInParischild1 img{
+    
+    width: 492px;
+    height: 655px;
+}
+.lifeInParischild2{
+    display: flex;
+    align-items: flex-start;
+    justify-content: start;
+    gap: 2rem; 
+}
+.lifeInParischild2 img{
+    
+    width: 492px;
+    height: 337px;
+}
