@@ -1,172 +1,105 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Montserrat:wght@300;400;600;700&display=swap');
-
-
-:root{
-  --accent: #2CC4BA;
-  --muted: #555;
-  --light-border: #E6E6E6;
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    /* overflow-x: hidden; */
 }
 
-body {
-  margin: 0;
-  font-family: 'Montserrat', sans-serif;
+.award{
+    overflow-x: hidden;
 }
 
-
-.edu-hero {
-  height: 380px;
-  background-size: cover;
-  background-position: center;
-  position: relative;
+.navAward{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100dvw;
+    z-index: 1000000;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
 }
 
-.edu-hero-overlay {
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.55);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-title {
-  font-family: "Dancing Script", cursive;
-  font-size: 68px;
-  color: #fff;
-  margin: 0;
-}
-
-.hero-subtitle {
-  margin-top: 6px;
-  font-size: 16px;
-  color: #fff;
-  opacity: 0.9;
-  text-decoration: none;
-  position: relative;
-  padding-bottom: 6px;
-}
-
-.hero-subtitle::after {
-  content: "";
-  width: 70%;
-  height: 3px;
-  background: var(--accent);
-  position: absolute;
-  bottom: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-
-.edu-main {
-  background: #fff;
-  max-width: 1300px;
-  margin: -40px auto 60px;
-  padding: 60px 70px;
-  border-radius: 8px;
-  box-shadow: 0 4px 22px rgba(0,0,0,0.06);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-
-.section-title {
-  text-align: center;
-  font-size: 30px;
-  margin-bottom: 40px;
-  font-weight: 700;
-}
-
-
-.edu-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-
-.edu-left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.edu-block h3 {
-  font-size: 16px;
-  font-weight: 700;
-  margin: 0 0 8px;
-}
-
-.block-list {
-  margin-left: 20px;
-  font-size: 14px;
-  color: #444;
-  line-height: 1.6;
-}
-
-.block-text {
-  margin-bottom: 10px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.photo-card {
-  width: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--light-border);
-  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
-}
-
-.photo-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.top {
-  height: 260px;
-}
-
-.bottom {
-  height: 300px;
-}
-
-.chart_container img {
+.awardHero{
     width: 100%;
-    height: 500px;
-    border-radius: 10px;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* gap: 1rem; */
+    background: linear-gradient(rgba(11, 19, 43, 0.8), rgba(11, 19, 43, 0.8)), url('./media/ema1.png');
+    background-size: cover;
+    background-position: center;
 }
 
-
-@media (max-width: 1000px) {
-  .edu-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .edu-right {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .top, .bottom {
-    height: 180px;
-  }
+.awardHero h1{
+    color: white;
+    /* font-size: clamp(5em, 4vw, 10em); */
+    font-size: 10em;
+    font-weight: 500;
+    font-family: 'Rochester', cursive;
 }
 
-@media (max-width: 600px) {
-  .edu-right {
-    grid-template-columns: 1fr;
-  }
+.awardHero p{
+    color: white;
+    font-size: clamp(1em, 3vw, 1.5em);
+    font-weight: 200;
+    /* margin-top: 1rem; */
+    font-family: 'Montserrat', sans-serif;
+}
 
-  .top, .bottom {
-    height: 220px;
-  }
+.awardContent{
+    padding: 5em 6em;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    gap: 1em;
+}
 
-  .edu-main {
-    padding: 80px 20px;
-  }
+.awardContent h2{
+    font-size: clamp(1.5em, 3vw, 3rem);
+    text-align: center;
+}
+
+.content{
+    line-height: 2em;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.content p{
+    text-align: justify;
+}
+
+ul{
+    padding: auto;
+}
+
+.hidden{
+    display: none;
+}
+
+@media screen and (max-width: 480px) {
+    .awardContent{
+        padding: 2em;
+    }
+
+    .awardHero h1{
+        font-size: 4em;
+    }
+
+    ul{
+        padding: 0;
+        padding-left: 1em;
+    }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    .awardContent{
+        padding: 4em;
+    }
+
+    .awardHero h1{
+        font-size: 6em;
+    }
 }

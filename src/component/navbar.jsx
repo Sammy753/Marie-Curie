@@ -27,24 +27,24 @@ function Navbar() {
           {/* <p>M-CURIE</p> */}
         </Link>
         <div className="navLinks">
-          <NavLink to={"/"}>Home</NavLink>
-          <NavLink to={"/biography"}>Biography</NavLink>
-          <NavLink to={"/research"}>Research</NavLink>
-          <NavLink to={"/award"}>Award & honors</NavLink>
+          <NavLink to={"/"} className={'D_768px'}>Home</NavLink>
+          <NavLink to={"/biography"} className={'D_768px'}>Biography</NavLink>
+          <NavLink to={"/research"} className={'D_1024px'}>Research</NavLink>
+          <NavLink to={"/award"} className={'D_1024px'}>Award & honors</NavLink>
         </div>
-        <button className='moreNav' onClick={Event}>More...</button>
+        <button className='moreNav' onClick={Event}><span className="D_480px">More</span>...</button>
         <div className={moreClick? "MoreButton" : "hidden"} onClick={Event}>
           <div className="moreButtonLinks">
+            <NavLink to={"/"} className={'D_768px'}>Home</NavLink>
+            <NavLink to={"/biography"} className={'D_768px'}>Biography</NavLink>
+            <NavLink to={"/research"} className={'D_1024px'}>Research</NavLink>
+            <NavLink to={"/award"} className={'D_1024px'}>Award & honors</NavLink>
             <NavLink to={"/education"} onClick={Event}>Education & Career</NavLink>
             <NavLink to={"/selectwork"} onClick={Event}>Selected Works/Books</NavLink>
             <NavLink to={"/gallery"} onClick={Event}>Gallery</NavLink>
             <NavLink to={"/references"} onClick={Event}>References</NavLink>
           </div>
         </div>
-      </div>
-      <div className="mobileNav">
-        <img src="/media/logo.png" className='Logo' alt="logo" />
-        <img src="/media/" alt="" />
       </div>
     </>
   )

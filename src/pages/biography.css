@@ -1,118 +1,232 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rochester&display=swap');
+/* =========================================================
+   biography.css  –  Biography page (fully responsive)
 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Montserrat', sans-serif;
+   Layout:
+     • 1100px and up   info table in 2 columns, photos beside the text
+     • 821 – 1099px    same, with smaller photos and padding
+     • 820px and down  everything stacks in one column, photos full width
+     • 480px and down  tighter spacing and smaller text
+
+   Fonts come from index.css / navbar.css, so nothing is imported here.
+   ========================================================= */
+
+.all {
+    overflow-x: hidden;
 }
-.Navback{
-    background-color: rgba(0, 0, 0, 0.5);
-    /* position: relative; */
+
+/* ---------- Fixed top bar ---------- */
+.Navback {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
     width: 100%;
     height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: fixed;
-    top: 0%;
+    background-color: rgba(0, 0, 0, 0.5);
 }
-.allContent{
-    margin: 4rem 2rem;
+
+/* ---------- Page width + shared text rules ---------- */
+.allContent,
+.EarlyLife,
+.LifeInParis {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+.allContent p,
+.EarlyLife p,
+.LifeInParis p,
+.allContent li {
+    overflow-wrap: break-word;
+}
+
+/* =========================================================
+   Heading + info table
+   ========================================================= */
+.allContent {
+    margin-top: 4rem;                              /* clears the fixed bar */
+    padding-inline: clamp(1rem, 3vw, 2rem);
     font-size: 16px;
-    margin-bottom: 0px;
 }
-.overallHeading{
-    font-family: 'rochester', sans-serif;
-    font-size: 48px;
-    font-weight: 500;
+
+.overallHeading {
     padding-left: 5px;
+    font-family: 'Rochester', sans-serif;
+    font-size: clamp(30px, 3vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
 }
-ul{
+
+.allContent ul {
     padding: 10px 2rem;
 }
-span{
+
+.allContent span {
+    padding-right: 10px;
     font-size: 18px;
     font-weight: 600;
-    padding-right: 10px;
 }
-.bioContainer{
-    display: flex;
+
+.bioContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 5vw, 4rem);
     align-items: start;
-    justify-content: space-between;
-    /* gap: 2rem; */
-    padding: 20px 4rem;
+    padding: 20px clamp(0rem, 4vw, 4rem);
 }
-.container1{
-    width: 45%;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    gap: 0.8rem;
-    line-height: 1.5rem;
-}
-.container2{
-    width: 45%;
+
+.container1,
+.container2 {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    gap: 1rem;
+    align-items: flex-start;
+    justify-content: flex-start;
     line-height: 1.5rem;
 }
 
-.EarlyLife{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    padding: 20px 4rem;
-    line-height: 2rem;
-    text-align: justify;
+.container1 { gap: 0.8rem; }
+.container2 { gap: 1rem; }
 
-}
-.EarlyLife img{
-    width: 576px;
-    height: 652px;
-}
-.EarlyLife1{
-    display: flex;
-    /* flex-direction: column; */
-    align-items: center;
-    gap: 2.1rem;
-}
-.LifeInParis{
-    padding: 4rem;
-    padding-top: 2rem;
+/* =========================================================
+   Early Life + Life in Paris
+   ========================================================= */
+.EarlyLife,
+.LifeInParis {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    padding-inline: clamp(1rem, 4vw, 4rem);
     line-height: 2rem;
     text-align: justify;
 }
-.lifeInParischild1{
-    display: flex;
-    align-items: flex-start;
-    justify-content: start;
+
+.EarlyLife {
     gap: 2rem;
+    padding-block: 20px;
 }
-.lifeInParischild1 img{
-    
-    width: 492px;
-    height: 655px;
+
+.LifeInParis {
+    gap: 1rem;
+    padding-block: 2rem 4rem;
 }
-.lifeInParischild2{
+
+.EarlyLife > div,
+.LifeInParis > div {
+    width: 100%;
     display: flex;
-    align-items: flex-start;
-    justify-content: start;
-    gap: 2rem; 
+    flex-direction: column;
+    gap: 1rem;
 }
-.lifeInParischild2 img{
-    
-    width: 492px;
-    height: 337px;
+
+.EarlyLife h1,
+.LifeInParis h1 {
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* a text block with a photo beside it */
+.EarlyLife1,
+.lifeInParischild1,
+.lifeInParischild2 {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.EarlyLife1 { align-items: center; }
+.lifeInParischild1,
+.lifeInParischild2 { align-items: flex-start; }
+
+.EarlyLife1 > p,
+.lifeInParischild1 > p,
+.lifeInParischild2 > p {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* photos keep their proportions at every size */
+.EarlyLife img,
+.lifeInParischild1 img,
+.lifeInParischild2 img {
+    flex: 0 0 auto;
+    height: auto;
+    object-fit: cover;
+}
+
+.EarlyLife img          { width: clamp(240px, 40vw, 576px); aspect-ratio: 576 / 652; }
+.lifeInParischild1 img  { width: clamp(220px, 34vw, 492px); aspect-ratio: 492 / 655; }
+.lifeInParischild2 img  { width: clamp(220px, 34vw, 492px); aspect-ratio: 492 / 337; }
+
+
+/* =========================================================
+   Tablets and phones: one column
+   ========================================================= */
+@media screen and (max-width: 820px) {
+
+    .allContent {
+        margin-top: 4rem;
+    }
+
+    .bioContainer {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+        padding: 1.25rem 0;
+    }
+
+    .EarlyLife,
+    .LifeInParis {
+        line-height: 1.8rem;
+        text-align: left;                           /* justified text looks gappy when narrow */
+    }
+
+    .EarlyLife1,
+    .lifeInParischild1,
+    .lifeInParischild2 {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .EarlyLife img,
+    .lifeInParischild1 img,
+    .lifeInParischild2 img {
+        width: 100%;
+        max-width: 520px;
+        margin-inline: auto;
+    }
+}
+
+
+/* =========================================================
+   Small phones
+   ========================================================= */
+@media screen and (max-width: 480px) {
+
+    .allContent {
+        font-size: 15px;
+    }
+
+    .allContent span {
+        font-size: 16px;
+    }
+
+    .allContent ul {
+        padding: 8px 1.25rem;
+    }
+
+    .EarlyLife,
+    .LifeInParis {
+        font-size: 15px;
+        line-height: 1.7rem;
+    }
+
+    .EarlyLife { gap: 1.25rem; }
+    .LifeInParis { padding-bottom: 2.5rem; }
 }

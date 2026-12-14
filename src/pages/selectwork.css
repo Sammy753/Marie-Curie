@@ -1,235 +1,249 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-.mariebooks{
-    width: 300px;
-    height: 290px;
-}
-.Substances {
-    width: 260px;
-    margin-left: 30px;
-    margin-top: 40px;
-    margin-bottom: 20px;
-    font-weight: bold;
-    font-family: cursive;
-    font-size: small;
+/* =========================================================
+   selectwork.css  –  Selected Work & Books page (fully responsive)
+
+   • 960px and up    3 book cards in a row, 3 journal photos in a row
+   • 600 – 959px     2 cards per row (the 3rd centred below)
+   • 599px and down  1 column
+   • 480px and down  smaller text and tighter spacing
+
+   Fonts come from index.css / navbar.css, so nothing is imported
+   or reset here.
+   ========================================================= */
+
+/* ---------- Fixed navbar ---------- */
+.navSelectwork {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;                                   /* 100dvw caused sideways scrolling */
+    z-index: 1000000;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
 }
 
-.allbook{
+/* ---------- Hero ---------- */
+.selectworkHero {
+    width: 100%;
+    min-height: 100vh;                             /* fallback */
+    min-height: 100svh;
+    padding: 6rem clamp(1rem, 6vw, 6rem) 3rem;     /* top clears the navbar */
     display: flex;
-    justify-content: space-around;
-    margin-top: 60px;
-    margin-bottom: 30px;
-}
-.public{
-    background-color:#FFFFFF;
-    width: 300px;
-    height: 500px;
-   box-shadow: 2px 2px 5px #a9a7a7;
-   border-bottom-left-radius: 10px;
-   border-bottom-right-radius: 10px;
-}
-.active{
-    margin-left: 30px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    color: #5BC0BE;
-    font-family: cursive;
-}
-.many{
-    text-align: center;
-    font-family: cursive;
-    margin: 30px 20px;
-    font-size: larger;
-}
-.woman{
-    width: 400px;
-    height: 600px;
-}
-.letter{
-    width: 350px;
-    margin-left: 24px;
-    font-family: cursive;
-    font-size: small;
-    margin-bottom: 10px;
-}
-.whos{
-    font-weight:bolder;
-    font-family: cursive;
-    margin-bottom: 20px;
-    margin-top: 10px;
-    margin-left: 24px;
-}
-.mycontent{
-    display: flex;
-    gap: 3%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.womanall{
-    background-color: #FFFFFF;
-    box-shadow: 0px 2px 0px #a9a7a7 ;
-    width: 400px;
-    height:800px;
-    margin-bottom: 30px;
-    border-bottom-right-radius: 10px;
-    border-bottom-left-radius: 10px;
-    margin-top: 30px;
-}
-.books{
-    font-family: cursive;
-    text-align: center;
-    margin: 70px 30px;
-}
-.famous {
-    display: flex;
-    gap: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.famousimg{
-    width: 600px;
-    height: 500px;
-}
-.writeup{
-    width: 200px;
-    font-weight: bolder;
-    font-family: cursive;
-}
-.notekey{
-    width: 1000px;
-    margin-left: 20%;
-    margin-top: 40px;
-    font-weight: 700;
-    font-family: cursive;
-}
-.nice{
-    display: flex;
-    gap: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 50px 30px;
-}
-.booksniceimg{
-    width:350px;
-    height: 300px;
-}
-.booksniceimgs {
-    width: 800px;
-    height: 200px;
-    display: flex;
-    justify-content: center;
-    align-items: center; 
-    margin-left: 24%;
-    margin-bottom: 30px;
-}
-.nices{
-    display: flex;
-    gap: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 10px 30px;
-}
-@media screen and (max-width:786px){
-    *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-.mariebooks{
-    width: 300px;
-    height: 290px;
-}
-.Substances {
-    width: 260px;
-    margin-left: 30px;
-    margin-top: 40px;
-    margin-bottom: 20px;
-    font-weight: bold;
-    font-family: cursive;
-    font-size: small;
-}
-.many{
-    font-family: cursive;
-    font-size: small;
-    text-align: center;
-}
-.allbook{
     flex-direction: column;
-    display: flex;
     align-items: center;
-    justify-content: center;
-    margin-top: 60px;
-    margin-bottom: 30px;
-    gap: 40px;
-}
-.books{
-    font-family: cursive;
-    text-align: center;
-    font-size: small;
-}
-.mycontent{
-    flex-direction: column;
-    gap: 3%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.famous {
-    flex-direction: column;
-    gap: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.books{
-    width: 350px;
-    display: flex;
     justify-content: center;
     text-align: center;
 
+    /* image lives in /public/media, so the path starts with "/" */
+    background:
+        linear-gradient(rgba(11, 19, 43, 0.8), rgba(11, 19, 43, 0.8)),
+        url('/media/WhatsApp Image 2025-12-07 at 15.25.30_991524f5.jpg');
+    background-size: cover;
+    background-position: 70% 10%;                  /* keeps Marie in view when cropped on phones */
 }
-.writeup{
-    width: 200px;
-    font-weight: 100px;
-    font-family: cursive;
+
+.selectworkHero h1 {
+    color: #fff;
+    font-family: 'Rochester', cursive;
+    font-size: clamp(56px, 18vw, 160px);           /* 160px on desktop */
+    font-weight: 500;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.selectworkHero p {
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(16px, 2vw, 24px);             /* 24px on desktop */
+    font-weight: 300;
+}
+
+/* ---------- Content sections ---------- */
+.selectworkContent {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 5em) clamp(1rem, 6vw, 6em);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1em;
+    overflow-wrap: break-word;
+}
+
+.selectworkContent h2 {
+    font-size: clamp(28px, 4vw, 48px);             /* 48px on desktop */
+    line-height: 1.2;
     text-align: center;
 }
-.notekey{
-    width: 400px;
-    margin-top: 40px;
-    font-weight: 400;
-    font-family: cursive;
+
+.one {
+    padding-bottom: 0;
+}
+
+/* ---------- Book cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2em;
+    align-items: stretch;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 1em;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
     text-align: center;
 }
-.books{
-    font-family: cursive;
-    margin: 50px 10px;
+
+.card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 389 / 370;                       /* the covers' real proportions */
+    object-fit: cover;
 }
-.nice{
-    flex-direction: column;
-    gap: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 50px 10px;
+
+.card p {
+    flex: 1;                                       /* pushes the button to the bottom */
+    padding: 1em;
+    text-align: center;
 }
-.nices{
-    flex-direction: column;
-    gap: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 50px 10px;
+
+.card button {
+    margin-bottom: 1.25em;
+    padding: 0.5em 1em;
+    border: none;
+    background: none;
+    color: rgba(91, 192, 190, 1);
+    font-size: inherit;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
 }
-.famousimg{
-    width: 300px;
-    height: 300px;
+
+.card button:hover {
+    text-decoration: underline;
 }
+
+.card button:focus-visible {
+    outline: 2px solid rgba(91, 192, 190, 1);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ---------- Scientific papers + journals ---------- */
+.two {
+    line-height: 2em;
+}
+
+.two h3 {
+    padding-top: 10px;
+    line-height: 1.4;
+}
+
+/* the global reset removes list padding, so give the bullets room */
+.two ul {
+    padding-left: 2em;
+}
+
+.jornal {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2em;
+    align-items: start;
+}
+
+.jornal img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 550 / 377;
+    object-fit: cover;
+    border-radius: 1em;
+}
+
+
+/* =========================================================
+   Tablets: 2 columns
+   ========================================================= */
+@media screen and (max-width: 959px) {
+
+    .cards,
+    .jornal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5em;
+    }
+
+    /* an odd last item sits centred on its own row */
+    .cards .card:last-child:nth-child(odd),
+    .jornal img:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 0.75em);
+    }
+}
+
+
+/* =========================================================
+   Phones: 1 column
+   ========================================================= */
+@media screen and (max-width: 599px) {
+
+    .cards,
+    .jornal {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cards .card:last-child:nth-child(odd),
+    .jornal img:last-child:nth-child(odd) {
+        width: 100%;
+    }
+
+    .card {
+        max-width: 420px;
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    .two {
+        line-height: 1.8em;
+    }
+
+    .two ul {
+        padding-left: 1.5em;
+    }
+
+    .two h3 {
+        font-size: 1.15rem;
+    }
+}
+
+/* very short screens (landscape phones) */
+@media screen and (max-height: 520px) {
+    .selectworkHero {
+        padding-top: 5rem;
+        padding-bottom: 2rem;
+    }
+}
+
+
+/* =========================================================
+   Small phones
+   ========================================================= */
+@media screen and (max-width: 480px) {
+
+    .two,
+    .card p {
+        font-size: 15px;
+    }
+
+    .two {
+        line-height: 1.7em;
+    }
+
+    .two ul {
+        padding-left: 1.25em;
+    }
 }

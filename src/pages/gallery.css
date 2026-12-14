@@ -1,269 +1,327 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rochester&display=swap');
+/* =========================================================
+   gallery.css  –  Gallery page (fully responsive)
 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Montserrat', sans-serif;
-}
-hr{
-    width: 100%;
-}
+   DESKTOP / TABLET (700px and up)
+     The collage keeps exactly the same arrangement as before.
+     Every picture height is written as  N * var(--u),  where
+     --u is "1 pixel of the 1312px-wide desktop design", so the
+     whole collage scales up and down in proportion to the screen.
+     At 1440px wide it is pixel-for-pixel the original layout.
 
-.Navback{
-    background-color: rgba(0, 0, 0, 0.5);
-    /* position: relative; */
+   PHONES (699px and down)
+     The collage becomes a tidy 2-column mosaic: wide pictures
+     span both columns, the rest sit side by side.
+
+   Fonts come from index.css / navbar.css, so nothing is imported
+   or reset here.
+   ========================================================= */
+
+/* ---------- Fixed navbar ---------- */
+.Navback {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000001;
     width: 100%;
     height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: fixed;
-    top: 0%;
-    z-index: 1000001;
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
-.header{
-    height: auto;
+/* ---------- Hero ---------- */
+.galleryHero {
+    width: 100%;
+    min-height: 100vh;                             /* fallback */
+    min-height: 100svh;
+    padding: 6rem clamp(1rem, 6vw, 6rem) 3rem;     /* top clears the navbar */
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    background-color: rgba(11, 19, 43);
-    padding: 4rem;
-    padding-top: 5rem;
-    color: white;
-    animation: none;
+    justify-content: center;
+    text-align: center;
+
+    /* image lives in /public/media, so the path starts with "/" */
+    background:
+        linear-gradient(rgba(11, 19, 43, 0.8), rgba(11, 19, 43, 0.8)),
+        url('/media/Marie_Curie_1903.jpg');
+    background-size: cover;
+    background-position: center;
 }
-.header1 h1{
-    font-size: 128px;
-    font-family: 'Rochester', sans-serif;
+
+.galleryHero h1 {
+    color: #fff;
+    font-family: 'Rochester', cursive;
+    font-size: clamp(56px, 18vw, 160px);           /* 160px on desktop */
     font-weight: 500;
-    
-    animation: animate 0.7s linear 0s 1 ;
-    /* animation: none; */
-    /* padding-left: 1rem; */
-}
-.header1 p{
-    font-size: 32px;
-    font-weight: 200;
-    animation: animate 0.7s linear 0.3s 1 ;
-    /* animation: none; */
-    opacity: 1;
-}
-.header2 img{
-    width: 426px;
-    animation: animateimg 0.7s linear 0s 1 ;
-    /* animation: none; */
-    /* height: 587px; */
+    line-height: 1.1;
+    white-space: nowrap;
 }
 
-@keyframes animateimg {
-    
-    from{
-        opacity: 0;
-    }
-
-    to{
-        opacity: 1;
-    }
+.galleryHero p {
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(16px, 2vw, 24px);             /* 24px on desktop */
+    font-weight: 300;
 }
 
-@keyframes animate {
-    
-    from{
-        opacity: 0;
-        transform: translate(0, 100px);
-        filter: blur(33px);
-    }
+/* ---------- Gallery wrapper + scale unit ---------- */
+.GalleryContent {
+    --gpad: clamp(1rem, 4.45vw, 4rem);             /* 4rem (64px) at 1440px */
+    /* 1 "design pixel": content width ÷ 1312, the content width at 1440px */
+    --u: calc((min(100vw, 1600px) - 2 * var(--gpad)) / 1312);
 
-    to{
-        opacity: 1;
-        transform: translate(0);
-        filter: blur(0);
-    }
-}
-.GalleryContent{
-    /* width: 100%; */
-    padding: 5rem 4rem;
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding: clamp(3rem, 5vw, 5rem) var(--gpad);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: start;
+    justify-content: flex-start;
 }
 
-.gridUsingFlex{
+.GalleryContent h1 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.2;
+}
+
+.GalleryContent hr {
     width: 100%;
-    padding: 1rem 0px;
+}
+
+.gridUsingFlex {
+    width: 100%;
+    padding: 1rem 0;
     display: flex;
     flex-direction: column;
-    justify-content: start;
-    align-items: start;
+    align-items: stretch;
     gap: 10px;
 }
 
-.galleryContainer1{
-    /* width: 100%; */
-    display: flex;
-    align-items: start;
-    justify-content: flex-start;
-    gap: 10px;
-}
-.galleryContainer1 img{
-    width: 100%;
-    height: 100%;
-    border-radius: 8px; 
-}
-
-.galleryContainer1Child1{
-    width: 70%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 10px;
-}
-.galleryContainer1Childchild{
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: start;
-    justify-content: flex-start;
-    gap: 10px;
-}
-.galleryContainer1Childchild1, .galleryContainer1Childchild2{
-    width: 65%;
-    height: 358px;
-}
-
-.img1, .img2{
-    width: 35%;
-    height: 358px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    align-items: start;
-    justify-content: start;
-}
-.imgChild{
-    width: 100%;
-    height: 48.5%;
-}
-.imgChildd{
-    display: flex;
-    align-items: start;
-    justify-content: flex-start;
-    gap: 10px;
-}
-.imgChildd div{
-    width: 48%;
-    height: 100%;
-}
-/* .imgChild img{
-    height: 165px;
-} */
-
-
-.galleryContainer1Child2{
-    width: 30%;
-    height: 726px;
-    overflow: hidden;    /* Hide overflow when image zooms */
-    border-radius: 8px;  /* Optional: rounded corners */
+/* ---------- Every picture ---------- */
+.IMAGE {
     position: relative;
-}
-
-
-.galleryContainer2{
-    display: flex;
-    align-items: start;
-    justify-content: center;
-    gap: 10px;
-}
-.galleryContainer2 div{
-    width: 50%;
-    height: 470px;
-}
-.galleryContainer3{
-    width: 100%;
-    display: flex;
-    align-items: start;
-    justify-content: center;
-    gap: 10px;
-}
-.galleryContainer3 div{
-    width: 33.3%;
-    height: 434px;
-}
-.galleryContainer4{
-    display: flex;
-    align-items: start;
-    justify-content: start;
-    gap: 10px;
-    width: 100%;
-}
-.galleryCont1{
-    width: 40%;
-    display: flex;
-    align-items: start;
-    justify-content: start;
-    flex-direction: column;
-    gap: 10px;
-}
-.galleryCont1 div{
-    height: 763px;
-}
-
-.galleryCont2{
-    width: 60%;
-    display: flex;
-    align-items: start;
-    justify-content: start;
-    flex-direction: column;
-    gap: 10px;
-}
-.galleryConta2{
-    width: 100%;
-    display: flex;
-    align-items: start;
-    justify-content: start;
-    gap: 10px;
-}
-.galleryConta1{
-    height: 462px;
-}
-.galleryConta2 div{
-    height: 442px;
-}
-.galleryConta3{
-    height: 610px;
-}
-
-.galleryContainer5{
-    width: 100%;
-    display: flex;
-    align-items: start;
-    justify-content: start;
-    gap: 10px;
-}
-.galleryContainer5 div{
-    width: 50%;
-    height: 483px;
-}
-
-.IMAGE {       /* Fixed container height */
-  overflow: hidden;    /* Hide overflow when image zooms */
-  border-radius: 8px;  /* Optional: rounded corners */
-  position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 8px;
 }
 
 .IMAGE img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;   /* Makes sure image covers the container */
-  transition: transform 0.5s ease;  /* Smooth zoom */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                             /* fills its box without stretching */
+    transition: transform 0.5s ease;
 }
 
 .IMAGE:hover img {
-  transform: scale(1.1);  /* Zoom factor */
+    transform: scale(1.1);
+}
+
+/* =========================================================
+   Block 1 – big mosaic with the tall portrait on the right
+   ========================================================= */
+.galleryContainer1 {
+    display: grid;
+    grid-template-columns: minmax(0, 70fr) minmax(0, 30fr);
+    gap: 10px;
+    align-items: stretch;
+}
+
+.galleryContainer1Child1 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.galleryContainer1Childchild {
+    display: grid;
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    gap: 10px;
+    height: calc(358 * var(--u));
+}
+
+.img1,
+.img2 {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.imgChild,
+.imgChildd {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.imgChildd {
+    display: flex;
+    gap: 10px;
+}
+
+.imgChildd .IMAGE {
+    flex: 1 1 0;
+}
+
+/* tall portrait: stretches to match the two rows beside it */
+.galleryContainer1Child2 {
+    min-height: calc(726 * var(--u));
+}
+
+/* =========================================================
+   Block 2 – two wide pictures
+   ========================================================= */
+.galleryContainer2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.galleryContainer2 > .IMAGE {
+    height: calc(470 * var(--u));
+}
+
+/* =========================================================
+   Block 3 – three tall pictures
+   ========================================================= */
+.galleryContainer3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.galleryContainer3 > .IMAGE {
+    height: calc(434 * var(--u));
+}
+
+/* =========================================================
+   Block 4 – two columns of different heights
+   ========================================================= */
+.galleryContainer4 {
+    display: grid;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    gap: 10px;
+    align-items: stretch;
+}
+
+.galleryCont1 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.galleryCont1 .IMAGE {
+    flex: 1 1 0;                                   /* the two tall pictures share the column */
+    min-height: calc(763 * var(--u));
+}
+
+.galleryCont2 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.galleryConta1 { height: calc(462 * var(--u)); }
+.galleryConta3 { height: calc(610 * var(--u)); }
+
+.galleryConta2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    height: calc(442 * var(--u));
+}
+
+/* =========================================================
+   Block 5 – two wide pictures
+   ========================================================= */
+.galleryContainer5 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.galleryContainer5 > .IMAGE {
+    height: calc(483 * var(--u));
+}
+
+
+/* =========================================================
+   PHONES  (699px and down): 2-column mosaic
+   ========================================================= */
+@media screen and (max-width: 699px) {
+
+    .GalleryContent {
+        --gpad: 1rem;
+    }
+
+    /* flatten every wrapper so all pictures become cells of ONE grid */
+    .gridUsingFlex {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: dense;                     /* small pictures fill any gaps */
+        gap: 8px;
+    }
+
+    .gridUsingFlex div:not(.IMAGE) {
+        display: contents;
+    }
+
+    /* default cell: a square that fills one column */
+    .gridUsingFlex .IMAGE {
+        grid-column: span 1;
+        width: auto;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+    }
+
+    /* wide pictures span both columns */
+    .gridUsingFlex .galleryContainer1Childchild1,
+    .gridUsingFlex .galleryContainer2 .galleryCon2,
+    .gridUsingFlex .galleryContainer3 .galleryCon2:last-child,
+    .gridUsingFlex .galleryConta1,
+    .gridUsingFlex .galleryContainer5 .galleryCon2 {
+        grid-column: span 2;
+        aspect-ratio: 16 / 10;
+    }
+
+    .gridUsingFlex .galleryConta3 {
+        grid-column: span 2;
+        aspect-ratio: 4 / 3;
+    }
+
+    /* tall portraits */
+    .gridUsingFlex .galleryContainer1Child2 {
+        grid-column: span 2;
+        aspect-ratio: 4 / 5;
+    }
+
+    .gridUsingFlex .galleryContainer3 .galleryCon1,
+    .gridUsingFlex .galleryContainer3 .galleryCon2:not(:last-child),
+    .gridUsingFlex .galleryCont1 .galleryConImg {
+        aspect-ratio: 3 / 4;
+    }
+}
+
+/* no hover on touch screens, so skip the zoom there */
+@media (hover: none) {
+    .IMAGE:hover img {
+        transform: none;
+    }
+}
+
+/* very short screens (landscape phones) */
+@media screen and (max-height: 520px) {
+    .galleryHero {
+        padding-top: 5rem;
+        padding-bottom: 2rem;
+    }
 }

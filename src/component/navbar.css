@@ -29,9 +29,9 @@
 .navLinks a{
     text-decoration: none;
     color: white;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 2px 13px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 12px;
     border: 1px solid transparent;
     border-radius: 5px;
     background-color: transparent;
@@ -55,6 +55,13 @@
     background-color: #5BC0BE;
     color: white;
 }
+
+.moreNav .D_480px{
+    font-size: inherit;
+    font-weight: inherit;
+    padding: 0;
+}
+
 .Logo{
     width: 150px;
 }
@@ -85,12 +92,13 @@
     border-radius: 0px 0px 0px 30px;
     z-index: 1000002;
 }
+
 .moreButtonLinks a{
     text-decoration: none;
     color: black;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 18px;
     padding-right: 25px;
     border-radius: 5px 0px 0px 5px;
     background-color: transparent;
@@ -110,73 +118,44 @@
     background-color: rgba(11, 19, 43);
 }
 
-@media screen and (min-width: 769px) {
+/* .D_1024px, .D_768px{
+    display: none;
+} */
 
-    *{
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Montserrat', sans-serif;
+.MoreButton .D_1024px, .MoreButton .D_768px{
+    display: none;
+}
+
+
+@media screen and (max-width: 599px) {
+
+    .MoreButton{
+        backdrop-filter: blur(1.8px);
+        background-color: rgba(0, 0, 0, 0.4);
     }
-    .hidden{
+
+    .navbar{
+        padding: 5px 1em;
+    }
+    
+    .Logo{
+        width: 100px;
+    }
+
+    .navLinks .D_1024px, .D_768px{
         display: none;
     }
-    .navbar{
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 5px 2rem;
-        z-index: 1000000;
-    }
-    .navLinks{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1.5rem;
-        /* margin-left: 12rem; */
-    }
-    .navLinks a{
-        text-decoration: none;
-        color: white;
-        font-size: 13px;
-        font-weight: 600;
-        padding: 2px 13px;
-        border: 1px solid transparent;
-        border-radius: 5px;
-        background-color: transparent;
-        transition: 0.3s ease-in-out;
-    }
-    .navLinks a:hover{
-        border: 1px solid white;
-        background-color: rgba(255, 255, 255, 0.1);
 
+    .MoreButton .D_1024px, .MoreButton .D_768px{
+        display: block;
     }
-    .navLinks a.active{
-        color: #5BC0BE;
-        border: 1px solid #5BC0BE;
-        background-color: rgba(91, 192, 190, 0.1);
-    }
+
     .moreNav{
-        border-style: none;
-        width: 100px;
-        height: 30px;
-        border-radius: 20px;
-        background-color: #5BC0BE;
-        color: white;
+        height: auto;
+        padding: 5px 1em;
+        width: auto;
     }
-    .Logo{
-        width: 150px;
-    }
-    .MoreButton{
-        width: 100vw;
-        height: 100vh;
-        background-color: rgba(0, 0, 0, 0.6);
-        position: fixed;
-        top: 0;
-        left: 0%;
-        z-index: 1000001;
-    }
+
     .moreButtonLinks{
         width: auto;
         height: auto;
@@ -187,56 +166,48 @@
         flex-direction: column;
         align-items: start;
         justify-content: start;
-        gap: 1.5rem;
-        padding: 20px 25px;
-        padding-bottom: 40px;
+        gap: 1rem;
+        padding: 30px 13.5%;
+        padding-bottom: 45px;
         padding-right: 0px;
         background-color: #dbdbdb;
-        border-radius: 0px 0px 0px 30px;
+        border-radius: 0px 0px 0px 18px;
         z-index: 1000002;
     }
-    .moreButtonLinks a{
-        text-decoration: none;
-        color: black;
-        font-size: 13px;
-        font-weight: 600;
-        padding: 5px 10px;
-        padding-right: 25px;
-        border-radius: 5px 0px 0px 5px;
-        background-color: transparent;
-        transition: 0.3s ease-in-out;
-        width: 100%;
-        
-        border: 1px solid transparent;
-    }
-    .moreButtonLinks a:hover{
-        background-color: rgba(11, 19, 43, 0.1);
-        
-        border: 1px solid rgba(11, 19, 43);
-    }
-    .moreButtonLinks a.active{
-        color: #ffffff;
-        border: 1px solid rgba(11, 19, 43);
-        background-color: rgba(11, 19, 43);
-    }
 
-    .mobileNav{
-        display: none;
-    }
 }
 
+@media screen and (min-width: 600px) and (max-width: 900px) {
 
-@media screen and (max-width: 768px) {
-    .navbar{
-        display: none;
+    .MoreButton{
+        backdrop-filter: blur(1.8px);
+        background-color: rgba(0, 0, 0, 0.4);
     }
-    .hidden{
-        display: none;
-    }
-    .mobileNav{
-        padding: 10px;
-    }
+
     .Logo{
-        width: 100px;
+        width: 120px;
+    }
+
+    .navLinks .D_1024px{
+        display: none;
+    }
+
+    .navLinks .D_768px{
+        display: block;
+    }
+
+    .MoreButton .D_1024px{
+        display: block;
+    }
+
+    .MoreButton .D_768px{
+        display: none;
+    }
+
+    .moreButtonLinks{
+        padding: 30px 50px;
+        padding-bottom: 45px;
+        padding-right: 0px;
+        border-radius: 0px 0px 0px 24px;
     }
 }
